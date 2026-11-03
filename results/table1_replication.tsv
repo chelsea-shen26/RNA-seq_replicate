@@ -1,0 +1,6 @@
+lanes_per_tissue	combinations	rna_de_genes	overlap_with_array	fold_change_spearman	comparison	paper_rna_de_genes	paper_overlap_with_array	paper_fold_change_spearman
+1	25	5670.36	4207.6	0.672332893970488	One vs. one	5670	4208	0.67
+2	100	7994.24	5339.83	0.699018000238345	Two vs. two	7994	5340	0.7
+3	100	9481.9	5909.44	0.713325898865311	Three vs. three	9482	5909	0.71
+4	25	10580.48	6278.08	0.722961345412213	Four vs. four	10580	6278	0.72
+5	1	11493	6534	0.730115562514883	Five vs. five	11493	6534	0.73

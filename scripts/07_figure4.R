@@ -142,6 +142,15 @@ figure <- ggplot(
     panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4)
   )
 
+# Check against the authors' published array fold changes (Supplementary Table 3).
+figure4_checks <- data.frame(
+  check = "Max |limma log2 fold change - authors' Affymetrix log2 fold change|",
+  value = max(abs(
+    fold_changes$microarray_log2_fold_change -
+      mapping[["Affy log2 fold change (liver/kidney)"]]
+  ))
+)
+
 dir.create("results", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 write.table(
@@ -154,6 +163,13 @@ write.table(
 write.table(
   fold_change_correlation,
   "results/figure4_spearman_correlation.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+write.table(
+  figure4_checks,
+  "results/figure4_checks.tsv",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE

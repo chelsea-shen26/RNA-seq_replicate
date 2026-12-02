@@ -135,6 +135,25 @@ figure <- ggplot() +
     panel.background = element_rect(fill = "white", colour = NA)
   )
 
+# Check the historical q-value calls against the authors' published q-values
+# (Supplementary Table 3). RNA-seq q-values are computed over all detected
+# genes and then counted among the mapped genes, as the authors' table does.
+mapped_rna_q_value <- rna_q_value[match(mapping$EnsemblGeneID, counts$EnsemblGeneID)]
+figure5_checks <- data.frame(
+  check = c(
+    "RNA-seq calls among mapped genes (q < 0.001)",
+    "Microarray calls (q < 0.001)"
+  ),
+  this_replication = c(
+    sum(mapped_rna_q_value < 0.001, na.rm = TRUE),
+    sum(microarray_q_value < 0.001)
+  ),
+  authors_supplementary_table3 = c(
+    sum(mapping[["Illumina qvalue"]] < 0.001, na.rm = TRUE),
+    sum(mapping[["Affy qvalue"]] < 0.001)
+  )
+)
+
 dir.create("results", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 write.table(
@@ -147,6 +166,13 @@ write.table(
 write.table(
   gene_sets,
   "results/figure5_gene_sets.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+write.table(
+  figure5_checks,
+  "results/figure5_checks.tsv",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE

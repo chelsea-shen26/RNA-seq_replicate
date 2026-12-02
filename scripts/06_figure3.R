@@ -84,6 +84,43 @@ figure <- ggplot(plot_data, aes(rna_log2_count, microarray_intensity)) +
     strip.text = element_text(face = "bold", size = 8)
   )
 
+# Checks against the authors' published values in Supplementary Table 3, used
+# to judge why Figure 3 differs from the paper. Supplementary Table 3 leaves the
+# Illumina means blank for genes with no reads in either tissue.
+authors <- mapping[match(shared_expression$gene, mapping$EnsemblGeneID), ]
+spearman <- function(x, y) cor(x, y, method = "spearman")
+kidney_detected <- shared_expression$rna_kidney_mean > 0
+liver_detected <- shared_expression$rna_liver_mean > 0
+figure3_checks <- data.frame(
+  check = c(
+    "Max |RNA-seq mean - authors' Illumina mean|",
+    "Max |RMA mean - authors' Affymetrix mean|",
+    "Spearman rho with authors' Affymetrix means",
+    "Genes with mean count > 0",
+    "Spearman rho, genes with mean count > 0"
+  ),
+  kidney = c(
+    max(abs(shared_expression$rna_kidney_mean - authors$IlluminaKidneyMean), na.rm = TRUE),
+    max(abs(shared_expression$microarray_kidney_mean - authors$AffyKidneyMean)),
+    spearman(shared_expression$rna_kidney_mean, authors$AffyKidneyMean),
+    sum(kidney_detected),
+    spearman(
+      shared_expression$rna_kidney_mean[kidney_detected],
+      shared_expression$microarray_kidney_mean[kidney_detected]
+    )
+  ),
+  liver = c(
+    max(abs(shared_expression$rna_liver_mean - authors$IlluminaLiverMean), na.rm = TRUE),
+    max(abs(shared_expression$microarray_liver_mean - authors$AffyLiverMean)),
+    spearman(shared_expression$rna_liver_mean, authors$AffyLiverMean),
+    sum(liver_detected),
+    spearman(
+      shared_expression$rna_liver_mean[liver_detected],
+      shared_expression$microarray_liver_mean[liver_detected]
+    )
+  )
+)
+
 dir.create("results", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 write.table(
@@ -96,6 +133,13 @@ write.table(
 write.table(
   correlations,
   "results/figure3_spearman_correlations.tsv",
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+write.table(
+  figure3_checks,
+  "results/figure3_checks.tsv",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE

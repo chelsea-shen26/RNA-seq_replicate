@@ -1,0 +1,6 @@
+check	kidney	liver
+Max |RNA-seq mean - authors' Illumina mean|	0	0
+Max |RMA mean - authors' Affymetrix mean|	0.0206275154518094	0.030086730028386
+Spearman rho with authors' Affymetrix means	0.77217855400539	0.771119873123368
+Genes with mean count > 0	15877	15338
+Spearman rho, genes with mean count > 0	0.755918044956243	0.757755666692737

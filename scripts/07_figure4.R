@@ -56,7 +56,7 @@ rna_log2_fold_change <- log2(
 )
 
 # Microarray: limma estimates the liver-minus-kidney log2 fold change across
-# the independently RMA-normalized CEL files.
+# the six CEL files, RMA-normalized together.
 condition <- factor(
   c(rep("kidney", 3), rep("liver", 3)),
   levels = c("kidney", "liver")

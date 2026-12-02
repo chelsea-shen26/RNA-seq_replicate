@@ -30,8 +30,6 @@ Then open R, set the working directory to the downloaded repository, and run
 the scripts in this order:
 
 ```r
-setwd("path/to/marioni_replicate")
-
 scripts <- c(
   "scripts/01_prepare_rnaseq.R",
   "scripts/05_prepare_microarray.R",
